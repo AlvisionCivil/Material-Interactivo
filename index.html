@@ -128,67 +128,72 @@
 </div>
 </section>
 
-<!-- LOGIN OVERLAY (modal de registro; position:fixed, va fuera de cualquier sección) -->
-  <div class="login-overlay" id="loginOverlay" role="dialog" aria-modal="true" aria-label="Registro de correo">
+<!-- MODAL ÚNETE (canales de la comunidad; position:fixed, va fuera de cualquier sección) -->
+  <div class="login-overlay" id="loginOverlay" role="dialog" aria-modal="true" aria-label="Únete a la comunidad">
     <div class="nm-wrapper">
       <div class="nm-brand">Alvision <span>Civil</span></div>
       <div class="nm-card" id="nm-card">
         <button class="nm-close-btn" id="nmCloseBtn">Cerrar</button>
+
+        <!-- Lado azul: bienvenida -->
         <div id="switch-cnt">
           <div class="nm-switch-bg"></div>
           <div class="switch-circle"></div>
           <div class="switch-circle-2"></div>
           <div id="switch-c1">
-            <div class="sw-title">¡Ya estás<br>Registrado!</div>
-            <div class="sw-desc">Si ya ingresaste tu correo, haz clic para ver tus actualizaciones</div>
-            <button class="switch-btn" id="btnSwitchRegistrado">REGISTRADO</button>
-          </div>
-          <div id="switch-c2">
-            <div class="sw-title">Registra<br>tu correo</div>
-            <div class="sw-desc">Suscríbete para recibir actualizaciones exclusivas de software y cursos</div>
-            <button class="switch-btn" id="btnSwitchRegistrar">REGISTRAR</button>
+            <div class="sw-title">¡Bienvenido<br>a la comunidad!</div>
+            <div class="sw-desc">Un espacio para ingenieros civiles y estudiantes que quieren seguir aprendiendo por su cuenta.</div>
+            <ul class="wel-list">
+              <li><i class="ti ti-school" aria-hidden="true"></i>Cursos de ingeniería civil</li>
+              <li><i class="ti ti-books" aria-hidden="true"></i>Materiales para aprender de forma autodidacta</li>
+              <li><i class="ti ti-apps" aria-hidden="true"></i>Programas originales</li>
+              <li><i class="ti ti-sparkles" aria-hidden="true"></i>Novedades y recursos cada semana</li>
+            </ul>
           </div>
         </div>
+
+        <!-- Lado claro: canales -->
         <div id="a-container">
-          <div class="nm-form-title">Registra tu correo electrónico</div>
-          <div class="nm-form-sub">para recibir actualizaciones de recursos</div>
-          <div class="nm-social" style="margin-top:8px">
-            <button type="button" class="nm-soc-btn" title="YouTube" aria-label="YouTube"><i class="ti ti-brand-youtube"></i></button>
-            <button type="button" class="nm-soc-btn" title="Telegram" aria-label="Telegram"><i class="ti ti-brand-telegram"></i></button>
-            <button type="button" class="nm-soc-btn" title="Twitter" aria-label="Twitter"><i class="ti ti-brand-twitter"></i></button>
+          <div class="nm-form-title">Elige tu canal</div>
+          <div class="nm-form-sub">Selecciona dónde quieres unirte</div>
+          <div class="ch-row" role="radiogroup" aria-label="Canales">
+            <button type="button" class="ch" role="radio" aria-checked="false"
+                    data-url="https://t.me/alvisioncivil" data-show="t.me/alvisioncivil">
+              <span class="ch-ic ch-tg"><i class="ti ti-brand-telegram" aria-hidden="true"></i></span>
+              <span class="ch-name">General</span>
+              <span class="ch-net">Telegram</span>
+            </button>
+            <button type="button" class="ch" role="radio" aria-checked="false"
+                    data-url="https://t.me/programassinlimites" data-show="t.me/programassinlimites">
+              <span class="ch-ic ch-tg"><i class="ti ti-brand-telegram" aria-hidden="true"></i></span>
+              <span class="ch-name">Programas</span>
+              <span class="ch-net">Telegram</span>
+            </button>
+            <button type="button" class="ch ch-off" role="radio" aria-checked="false" aria-disabled="true" disabled>
+              <span class="ch-soon">Pronto</span>
+              <span class="ch-ic ch-wa"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i></span>
+              <span class="ch-name">Comunidad</span>
+              <span class="ch-net">WhatsApp</span>
+            </button>
           </div>
-          <div class="nm-or">Ingresa tu correo</div>
-          <div class="nm-field">
-            <input class="nm-input" type="email" id="signin-email" placeholder="tucorreo@email.com" autocomplete="email">
+          <div class="ch-join-wrap">
+            <p class="ch-hint" id="chHint">Toca un canal para continuar</p>
+            <a class="nm-submit ch-join" id="chJoin" href="#" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">Presiona para unirte</a>
+            <div class="ch-addr mono" id="chAddr"></div>
           </div>
-          <button type="button" class="nm-submit" id="btnRegistrar">REGISTRAR</button>
-          <div id="nm-msg-a" class="nm-msg" role="alert" aria-live="polite"></div>
-        </div>
-        <div id="b-container">
-          <div class="nm-form-title">¡Registrado!</div>
-          <div class="nm-form-sub">Confirma tu correo para seguir recibiendo novedades</div>
-          <div class="nm-check-wrap">
-            <div class="nm-check-icon"><i class="ti ti-circle-check"></i></div>
-          </div>
-          <div class="nm-or" style="margin-top:0">Tu correo registrado</div>
-          <div class="nm-field">
-            <input class="nm-input" type="email" id="signup-email" placeholder="tucorreo@email.com" autocomplete="email">
-          </div>
-          <button type="button" class="nm-submit" id="btnConfirmar">CONFIRMAR</button>
-          <div id="nm-msg-b" class="nm-msg" role="alert" aria-live="polite"></div>
         </div>
       </div>
     </div>
   </div>
 
-<!-- BOTÓN REGISTRAR -->
-<button class="login-open-btn" id="loginOpenBtn">
+<!-- BOTÓN ÚNETE -->
+<button class="login-open-btn" id="loginOpenBtn" aria-label="Únete a la comunidad">
   <div class="pwr-ring" aria-hidden="true">
     <div class="pwr-circle">
       <i class="ti ti-power"></i>
     </div>
   </div>
-  <span class="pwr-label">Registrar</span>
+  <span class="pwr-label">Únete</span>
 </button>
 
 <div class="divider-line"></div>
@@ -201,14 +206,6 @@
       <div class="sec-eyebrow"><div class="eyebrow-line"></div><div class="eyebrow-text">Catálogo Completo</div></div>
       <div class="sec-title">SOFTWARE<br><span class="dim">DISPONIBLE</span></div>
       <p class="sec-desc">Selecciona la categoría y elige la versión que necesitas. Acceso directo a cada herramienta de ingeniería civil.</p>
-    </div>
-    <div class="sw-singularity-wrap">
-      <iframe src="agujero.html" class="sw-singularity-frame" title="Singularity" tabindex="-1" scrolling="no"></iframe>
-      <!-- Fades que disuelven los 4 bordes del iframe -->
-      <div class="sg-fade sg-fade-left"></div>
-      <div class="sg-fade sg-fade-top"></div>
-      <div class="sg-fade sg-fade-right"></div>
-      <div class="sg-fade sg-fade-bottom"></div>
     </div>
   </div>
 <div class="sw-catalog">
